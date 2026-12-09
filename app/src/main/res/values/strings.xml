@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">機車停車記錄</string>
+    <string name="widget_name">機車停車位置小工具</string>
+    <string name="widget_description">快速查看機車停放位置、一鍵更新定位與開啟 Google Maps 導航找車（支援 4×1 與 4×2 調整大小）</string>
+</resources>

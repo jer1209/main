@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_record"
+        android:icon="@android:drawable/ic_menu_mylocation"
+        android:title="停車記錄" />
+    <item
+        android:id="@+id/nav_spots"
+        android:icon="@android:drawable/ic_menu_manage"
+        android:title="常用位置與車輛" />
+</menu>
