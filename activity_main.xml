@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_surface">
+
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageView
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:src="@mipmap/ic_launcher" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:text="停車位置記錄"
+            android:textColor="@color/text_primary"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_theme"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="深色"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:id="@+id/vehicle_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="14dp"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/top_bar">
+        <LinearLayout
+            android:id="@+id/layout_vehicle_chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:padding="14dp"
+        app:layout_constraintBottom_toTopOf="@id/bottom_nav"
+        app:layout_constraintTop_toBottomOf="@id/vehicle_scroll">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/tab_record"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="16px">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <TextView android:id="@+id/tv_vehicle_status" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/primary" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_last_spot" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="尚未記錄" android:textColor="@color/text_primary" android:textSize="20sp" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_last_note" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="@color/text_secondary" />
+                        <TextView android:id="@+id/tv_last_coords" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/text_secondary" android:textSize="12sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12px"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="16px">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="選擇停車位置" android:textColor="@color/text_primary" android:textStyle="bold" />
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_save" android:layout_width="wrap_content" android:layout_height="38dp" android:text="儲存位置" android:textSize="12sp" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/tv_gps" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="定位中..." android:textColor="@color/primary" android:textSize="12sp" />
+                        <Spinner android:id="@+id/spinner_spots" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" />
+                        <EditText android:id="@+id/et_custom_spot" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp" android:hint="輸入臨時位置" android:visibility="gone" />
+                        <EditText android:id="@+id/et_note" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp" android:hint="詳細註記" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_nav" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginEnd="6dp" android:layout_weight="1" android:backgroundTint="@color/green" android:text="導航找車" />
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_share" android:layout_width="0dp" android:layout_height="46dp" android:layout_marginStart="6dp" android:layout_weight="1" android:backgroundTint="@color/share_blue" android:text="分享位置" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_manage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="16px">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="常用車輛與位置管理" android:textColor="@color/text_primary" android:textSize="16sp" android:textStyle="bold" />
+                        <LinearLayout android:id="@+id/layout_vehicles" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="vertical" />
+                        <EditText android:id="@+id/et_vehicle_name" android:layout_width="match_parent" android:layout_height="44dp" android:layout_marginTop="8dp" android:hint="請輸入車輛名稱（最多8字）" android:maxLength="8" />
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:orientation="horizontal">
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_kind_moto" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="機車圖示" />
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_kind_car" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="40dp" android:layout_marginStart="4dp" android:layout_weight="1" android:text="汽車圖示" />
+                        </LinearLayout>
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="圖示顏色" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <LinearLayout android:id="@+id/layout_palette" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:orientation="horizontal" />
+                        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="圖示預覽" android:textColor="@color/text_primary" android:textStyle="bold" />
+                        <TextView android:id="@+id/tv_preview" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="6dp" android:gravity="center" android:text="我的車輛" android:textStyle="bold" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_add_vehicle" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:text="新增車輛" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12px"
+                    app:cardBackgroundColor="@color/card_bg"
+                    app:cardCornerRadius="16px">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+                        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+                            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="8 個常用位置" android:textColor="@color/text_primary" android:textStyle="bold" />
+                            <com.google.android.material.button.MaterialButton android:id="@+id/btn_reset" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="36dp" android:text="歸零次數" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/layout_spots" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" />
+                        <com.google.android.material.button.MaterialButton android:id="@+id/btn_save_spots" android:layout_width="match_parent" android:layout_height="46dp" android:layout_marginTop="8dp" android:text="儲存位置" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+        </FrameLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/card_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
+</androidx.constraintlayout.widget.ConstraintLayout>
